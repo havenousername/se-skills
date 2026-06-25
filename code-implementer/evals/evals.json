@@ -1,0 +1,23 @@
+{
+  "skill_name": "code-implementer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a Redpanda consumer that listens to the `call.ended` topic and logs events. It should handle deserialization errors gracefully and track basic metrics (events received, errors). The consumer should use aiokafka and integrate with the project's logging setup.",
+      "expected_output": "Python service file with Redpanda consumer class, error handling, metrics tracking, and integration with project patterns",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add a Neo4j repository method to find all suppliers for a given retailer. The method should return supplier details (name, phone, location) and their product categories. Use the existing repository patterns from the codebase and the Neo4j schema defined in CLAUDE.md.",
+      "expected_output": "Repository method with Cypher query, proper type hints, error handling, and adherence to project patterns",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Create a Pydantic v2 model for a Lead with these fields: supplier_phone (string, required), product_volume (integer, must be positive if provided), location (string), score (enum: UNKNOWN/WARM/HOT, defaults to UNKNOWN). Add validation: volume must be > 0 if score is WARM or HOT.",
+      "expected_output": "Pydantic model with field validators, proper docstrings, and integration with project's model structure",
+      "files": []
+    }
+  ]
+}
