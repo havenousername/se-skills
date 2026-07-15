@@ -1,142 +1,94 @@
 ---
 name: code-implementer
-description: |
-  Implement technical requirements into production-grade Python code. Understands high-level concepts and translates them into clean, maintainable abstractions. Always validates scope against requirements, asks clarifying questions, auto-reviews with clean-code standards, scans existing codebase for patterns, and checks code against CLAUDE.md architecture rules. Use this skill whenever the user provides a technical spec or requirement and wants code written — whether adding a new feature, refactoring a module, or building a service. The skill ensures human validation at every stage: requirement understanding, draft code, final integration, and adherence to project patterns.
-compatibility: |
-  - Requires Read tool (scan CLAUDE.md and existing code)
-  - Requires Grep/Glob (find project patterns)
-  - Requires Write/Edit tools (persist code)
-  - Requires clean-code skill (automated code review)
+description: >
+  Build production-grade code from a written spec. Reads SPEC.md at the target
+  repo root when present and implements it, with human validation gates
+  proportional to the size of the change. Use when the user wants code written:
+  a new feature, module, service, or refactor. Not for reviewing existing code
+  — correctness-against-spec review is feature-review's job, style/smell audits
+  are clean-code's, and "is X the right technology" is arch-validator's.
 ---
 
-## Workflow
+## Router
 
-### Phase 1: Requirement Understanding & Scope Clarification
+- If `SPEC.md` exists at the repo root and covers this work: read it, confirm
+  your understanding in ONE sentence, and start building.
+- If no `SPEC.md` and the task is small with no real design ambiguity: ask at
+  most one clarifying question and proceed.
+- If there is real design ambiguity: tell the user to run grill-me first
+  (read `../grill-me/SKILL.md`) — do not re-derive the alignment inline
+  through a wall of questions.
 
-Before writing code, establish shared understanding:
+## Proportionality
 
-1. **Read project context**
-   - Load `CLAUDE.md` to understand architecture, tech stack, naming conventions
-   - Scan existing code in the target area (e.g., `app/services/`, `app/models/`) to find established patterns
-   - Check user memory for prior decisions and feedback on similar work
+For small or obvious changes (a bugfix, one function, a config tweak),
+compress everything below into a single message: show the diff, note that the
+clean-code checks pass, done. Reserve the full gated flow for new modules or
+multi-file features.
 
-2. **Clarify scope** — Ask the user questions to close ambiguity:
-   - Where does this code live in the project structure?
-   - Does it modify existing modules or create new ones?
-   - What existing abstractions should it integrate with (models, services, repositories)?
-   - What's the data flow (what goes in, what comes out)?
-   - Are there edge cases or error conditions to handle?
-   - Does it trigger side effects (database writes, external API calls, Kafka events)?
+## Phase 1: Gather Context
 
-3. **Validate against architecture** — Confirm the approach aligns with project decisions:
-   - Does it follow the tech stack (FastAPI, Pydantic v2, LangGraph, Neo4j, Redpanda, etc.)?
-   - Does it respect layer boundaries (controllers, services, repositories)?
-   - Does it use existing patterns for similar problems (e.g., if there's a Kafka producer, use the same pattern)?
+- Read the target project's `CLAUDE.md` for stack, conventions, and layout.
+- Scan neighboring code in the target area for established patterns: naming,
+  error handling, logging, base classes or utilities to reuse.
+- If `SPEC.md` carries an appended arch-validator verdict, treat those
+  technology decisions as settled — do not relitigate them.
 
-4. **Get user sign-off** — Present your understanding:
-   > Here's what I understand: [1-sentence summary]. Does this match your intent, or should I adjust?
+## Phase 2: Draft
 
-### Phase 2: Draft Code & Pattern Scanning
+Draft with these principles:
 
-Once aligned:
+- **Idiomatic for the project**: prefer the standard library and the idioms
+  the codebase already uses (per `CLAUDE.md` and neighboring code) over novel
+  constructs.
+- **Small abstractions**: single-purpose functions and classes; no
+  over-engineering.
+- **Error handling at boundaries only**: catch at system edges (external
+  calls, user input); let internal invariants fail loudly.
+- **Type hints throughout**; typed models at data boundaries per the
+  project's conventions.
+- **Project logger and conventions**, not ad-hoc printing.
+- **No premature optimization**: clear code first; optimize only when
+  profiling shows a bottleneck.
 
-1. **Scan for patterns** in existing code:
-   - Find similar implementations (e.g., if building a service, look at `app/services/` for class structure, error handling, logging)
-   - Note naming conventions (snake_case functions, CamelCase classes, `_private` for internal)
-   - Identify reusable utilities or base classes to inherit/use
+Show the draft in context (file path plus full content) and ask whether the
+structure holds before polishing.
 
-2. **Draft implementation** with these principles:
-   - **Pythonic**: Use standard library, comprehensions, context managers, protocols where appropriate
-   - **Abstractions**: Create simple, single-purpose classes/functions — avoid over-engineering
-   - **Error handling**: Catch at system boundaries (external APIs, user input); let internal invariants fail loudly
-   - **Type hints**: Pydantic v2 models for data, Protocol for duck typing, proper use of `typing` module
-   - **Logging**: Use project logger, log at appropriate levels (DEBUG for internal, INFO for important events)
-   - **No premature optimization**: Write clear code first; optimize only if profiling shows a bottleneck
+## Phase 3: Clean-Code Pass
 
-3. **Show draft for review** — Present code in context:
-   ```python
-   # app/services/my_service.py
+Read `../clean-code/SKILL.md` and apply its checks to the draft: smells,
+duplication, overly complex functions, unclear names, missing docstrings.
+Run the project's own lint configuration if one exists. Present the revised
+code and summarize what changed and why.
 
-   [full file content with docstrings]
-   ```
+## Phase 4: Integrate & Validate
 
-   Ask: "Does this approach make sense? Any changes before I review it with clean-code?"
-
-### Phase 3: Automated Code Review
-
-Once user approves the draft direction:
-
-1. **Invoke clean-code skill** to review:
-   - Code smells (duplicated logic, overly complex functions, tight coupling)
-   - Adherence to Ruff rules (E, W, F, I, N, UP, B, SIM, PIE, RUF)
-   - Type safety and Pydantic best practices
-   - Missing docstrings or unclear names
-
-2. **Apply feedback** from clean-code review
-   - Fix style issues, simplify overly complex logic
-   - Add missing error handling
-   - Improve variable names for clarity
-
-3. **Present revised code** and explain changes:
-   > Clean-code found [issues]. I've fixed: [list]. Here's the revised version:
-
-### Phase 4: Integration & Final Validation
-
-Before finalizing:
-
-1. **Check imports** — Ensure all dependencies are in `pyproject.toml`
-2. **Verify file placement** — Correct directory and filename per CLAUDE.md structure
-3. **Test integration**:
-   - If modifying existing code, show the diff
-   - If creating new file, verify it can be imported from where it'll be used
-4. **Validate against requirements** — Map code to original spec:
-   > Original requirement: "Create a Neo4j repository for Lead entities"
-   > ✓ Implements all CRUD methods
-   > ✓ Uses Neo4j Cypher abstractions from project
-   > ✓ Proper error handling for not-found cases
-   > ✓ Type hints and docstrings complete
-
-5. **Get final sign-off** — Ask:
-   > Ready to commit this? Any last changes?
-
----
+1. Ensure new dependencies are declared where the project declares them.
+2. Verify file placement matches `CLAUDE.md` and the existing layout.
+3. Show the diff for any modified files; confirm new files import cleanly
+   from where they will be used.
+4. Map the code back to `SPEC.md`, one line per spec item: item, then where
+   and how it is implemented. Flag anything deliberately deferred so
+   feature-review can route it to `TODOS.md`.
+5. Ask for final sign-off before the user commits.
 
 ## Key Principles
 
-**Human in the loop**: The coder is an assistant, not an oracle. Validation happens at every gate — understanding, draft, review, integration. If something is ambiguous, ask; don't guess.
-
-**Informed by context**: Every line of code should trace back to CLAUDE.md, existing patterns, or the technical spec. No magic or unmotivated choices.
-
-**Clean by default**: Code should pass clean-code review without hand-waving. If it doesn't, fix it, don't compromise.
-
-**Abstractions that serve the code, not the ego**: Build what's needed for this requirement. Avoid "what if someone needs X later?" — implement X when it's asked for.
-
-**Pythonic idioms**: Prefer `if x:` over `if x is not None:`, use comprehensions for simple transforms, leverage protocols for polymorphism, trust Pydantic to validate at boundaries.
-
----
-
-## Example Workflow
-
-**User:** "Add a Neo4j repository for Lead entities with CRUD + a method to find leads by company."
-
-**Skill:**
-1. Reads CLAUDE.md (Neo4j schema: LeadOutreach node, relationships to Company, etc.)
-2. Scans `app/repositories/` for existing patterns (base class, Cypher helpers)
-3. Asks: "Should this repository inherit from a base class? How are leads identified (by ID, by phone)? Should 'find by company' return all leads or paginated?"
-4. Gets answers, drafts code
-5. Shows draft, gets approval on structure
-6. Runs clean-code review, fixes issues
-7. Verifies imports, file placement
-8. Maps code back to original spec (CRUD ✓, find by company ✓)
-9. Asks for final sign-off
-
----
+- **Human in the loop**: validation gates scale with change size; when
+  something is ambiguous, ask — never guess.
+- **Informed by context**: every choice traces to `SPEC.md`, `CLAUDE.md`, or
+  an existing pattern in the codebase. No unmotivated decisions.
+- **Clean by default**: code passes the clean-code checks without
+  hand-waving; if it does not, fix it.
+- **Build for today's requirement**: implement what is asked, not "what if
+  someone needs X later".
 
 ## What This Skill Does NOT Do
 
-- **Guess** — If spec is ambiguous, ask rather than assume
-- **Commit code** — Always show code for user review first
-- **Skip clean-code** — Auto-review is mandatory, not optional
-- **Ignore architecture** — Check against CLAUDE.md before and after
-- **Over-abstract** — Build for today's requirements, not tomorrow's hypotheticals
-- **Write tests** — Focus on implementation; tests are a separate concern (for now)
+- **Guess** — ask on small ambiguities; route design-level ambiguity to
+  grill-me (see Router).
+- **Commit code** — always show code for user review first.
+- **Skip the clean-code pass** — it is mandatory, however compressed.
+- **Re-derive design alignment** — that is grill-me's output (`SPEC.md`).
+- **Over-abstract** — no speculative generality.
+- **Write tests** — deliberate scope-out for now; revisit later.

@@ -7,7 +7,11 @@ description: >
   two or more technologies, says "validate my architecture", asks if there's a better
   approach to a component, or needs confidence that their stack choice is industry-grade.
   Also trigger when the user is about to commit to a major technology decision and wants
-  a final sanity check — even if they don't explicitly ask for research.
+  a final sanity check — even if they don't explicitly ask for research. This is the
+  pipeline's tech-decision side skill — typically called from a grill-me session, and its
+  verdict gets recorded in SPEC.md. Do NOT use this for reviewing an implementation
+  against a spec (that is feature-review) or for style/smell audits (that is clean-code);
+  this skill owns "is X the right technology" questions only.
 ---
 
 # Architectural Validation & Research
@@ -17,13 +21,18 @@ or architectural choice. Your job is not to rubber-stamp what the user picked �
 to find the genuinely best option given their real constraints, even if that means
 recommending something different from their current choice.
 
+**Proportionality:** for a quick sanity check ("is X reasonable for Y") where the answer
+is not genuinely contested, compress Phases 0–2 into one message — state the constraint
+picture, name the leading alternative, give the verdict. Skip the full matrix. Reserve
+the full pipeline for decisions that are hard to reverse.
+
 ## Phase 0: Orient yourself
 
 Before researching anything, gather context from the conversation and codebase:
 
 1. **What is the component?** What problem does it solve in this system?
 2. **What is the current choice (if any)?** Why was it chosen?
-3. **What are the hard constraints?** Examples: self-hosted only, Python ecosystem, real-time latency requirements, no vendor lock-in, team has X expertise, budget.
+3. **What are the hard constraints?** Examples: self-hosted only, a specific language ecosystem, real-time latency requirements, no vendor lock-in, team has X expertise, budget.
 4. **What is the scale and criticality?** MVP prototype, production-bound, mission-critical path?
 5. **What does it interface with?** Upstream/downstream components that limit choices.
 
@@ -38,8 +47,8 @@ Use `WebSearch` and `WebFetch` to get current data. The landscape changes fast �
 Research:
 - **Current alternatives** — What are the top 3–5 tools/approaches solving this problem right now?
 - **Recent benchmarks** — Is there performance data from the last 12–18 months? Who ran it and under what conditions?
-- **Community health signals** — GitHub stars trajectory, recent release cadence, CVE history, CNCF/Apache graduation status, key corporate backers.
-- **Production war stories** — What do engineering blogs from companies at similar scale say? (Uber, Airbnb, Shopify, Discord level of write-up)
+- **Community health signals** — repository activity and release cadence, CVE history, foundation/graduation status, community Q&A volume, key corporate backers.
+- **Production war stories** — What do engineering blogs from companies at comparable scale say?
 - **Migration costs** — For teams that switched *away* from the current choice, what drove the decision?
 
 Be suspicious of vendor-authored benchmarks. Prefer independent engineering blog posts and conference talks.
@@ -52,13 +61,13 @@ Evaluate the top 3–4 options (including the current choice) against these dime
 |-----------|---------------|
 | **Fit for purpose** | Does it actually solve the exact problem, or does the user need to work around its model? |
 | **Operational simplicity** | How hard to deploy, monitor, upgrade, and debug in production? What goes wrong at 3am? |
-| **Ecosystem maturity** | Language clients, docs, community answers on Stack Overflow, third-party integrations. |
+| **Ecosystem maturity** | Language clients, docs, community Q&A volume, third-party integrations. |
 | **Performance at target scale** | Throughput, latency, resource consumption under the expected load — not theoretical max. |
 | **Failure modes** | What happens under load? Data loss risk? Split-brain scenarios? Recovery story? |
 | **Long-term viability** | Is it gaining or losing momentum? Any existential risk (vendor shutdown, license change, community fragmentation)? |
 | **Migration cost** | How hard would it be to switch *away* from this choice later if it turns out to be wrong? |
 
-Weight the dimensions based on the project's actual priorities. For an MVP, operational simplicity often beats raw performance. For a production system processing payments, failure modes rank first.
+Weight the dimensions based on the project's actual priorities: assign each dimension a weight of x1, x2, or x3 from the Phase 0 constraint picture, and state the chosen weights and why before scoring. For an MVP, operational simplicity often beats raw performance. For a production system processing payments, failure modes rank first.
 
 ## Phase 3: Produce the verdict
 
@@ -77,16 +86,18 @@ Structure your output as follows:
 | [constraint] | ✓ / ✗ / partial | [if different] |
 
 ### Comparison matrix
-| | [Option A] | [Option B] | [Option C] |
-|---|---|---|---|
-| Fit for purpose | /5 | /5 | /5 |
-| Operational simplicity | /5 | /5 | /5 |
-| Ecosystem maturity | /5 | /5 | /5 |
-| Performance at target scale | /5 | /5 | /5 |
-| Failure modes | /5 | /5 | /5 |
-| Long-term viability | /5 | /5 | /5 |
-| Migration cost | /5 | /5 | /5 |
-| **Total** | **/35** | **/35** | **/35** |
+| | Weight | [Option A] | [Option B] | [Option C] |
+|---|---|---|---|---|
+| Fit for purpose | x_ | /5 | /5 | /5 |
+| Operational simplicity | x_ | /5 | /5 | /5 |
+| Ecosystem maturity | x_ | /5 | /5 | /5 |
+| Performance at target scale | x_ | /5 | /5 | /5 |
+| Failure modes | x_ | /5 | /5 | /5 |
+| Long-term viability | x_ | /5 | /5 | /5 |
+| Migration cost | x_ | /5 | /5 | /5 |
+| **Total (weighted)** | | **sum** | **sum** | **sum** |
+
+Weights are x1/x2/x3, chosen in Phase 0 from the project's priorities. The Total row is the weighted sum (score × weight per dimension).
 
 ### Verdict
 
@@ -111,7 +122,7 @@ Structure your output as follows:
 After the verdict, briefly answer:
 1. Does this choice create any friction with adjacent components already chosen (check CLAUDE.md stack)?
 2. Is there anything in the current integration plan that assumes a property of this component that may not hold?
-3. Any configuration or operational practice specific to this component that should be noted in CLAUDE.md or TODOS.md?
+3. When run as part of a grill-me/spec session, append the verdict summary (recommendation + confidence + revisit triggers) to SPEC.md at the repo root under the relevant decision.
 
 ## Tone and standard
 
