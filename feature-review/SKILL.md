@@ -73,10 +73,6 @@ the code makes obviously relevant. Skip genuinely irrelevant ones, but say why:
   diverges, is the divergence justified? Frame challenges to locked decisions
   as a trade-off with a specific trigger condition, not a blanket objection.
 
-**DevRel-facing work**: if the change is Qdrant DevRel-facing content (blog,
-docs, tutorial, example, skill), also read `../andrey-review/SKILL.md`, apply
-its bar, and fold those findings into the same report.
-
 ### Report format
 
 ```

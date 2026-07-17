@@ -4,10 +4,12 @@ description: >
   Design alignment interview. Interview the user relentlessly about a plan or
   design until shared understanding is reached, then write SPEC.md for the
   implementation stage. Use when the user says "grill me", "stress-test my
-  plan", "stress-test my design", or wants every decision in a plan
-  interrogated one branch at a time. For scope framing of a genuinely large
-  plan, read plan-ceo-review first. For "is X the right technology", use
-  arch-validator instead.
+  plan", "stress-test my design", "write a spec", "help me spec this out",
+  "plan this feature with me", "help me think through this design", asks for
+  a design interview, or describes a feature they intend to build before any
+  code exists — even if they don't name this skill. For scope framing of a
+  genuinely large plan, read plan-ceo-review first. For "is X the right
+  technology", use arch-validator instead.
 ---
 
 # Grill Me
@@ -20,6 +22,10 @@ until SPEC.md exists.
 
 - Read TODOS.md at the repo root if it exists. Open items deferred by previous
   feature-review sessions are candidate topics — raise the relevant ones.
+  While there, prune: check off items this session will resolve, and propose
+  deleting items that are done or obsolete (confirm with the user before
+  deleting). Nothing else in the pipeline cleans this file — if grill-me
+  doesn't prune it, it grows forever and the signal drowns.
 - Read CONTEXT.md at the repo root if it exists. Use its canonical vocabulary
   from the first question onward.
 
@@ -57,9 +63,6 @@ until SPEC.md exists.
 - If a branch turns into a technology or stack choice, read
   ../arch-validator/SKILL.md and run its process, then fold the verdict back
   into the interview (its summary belongs in SPEC.md).
-- If the work under discussion is Qdrant DevRel-facing content (blog post,
-  docs, tutorial, example), apply the bar in ../andrey-review/SKILL.md to the
-  plan before calling any branch resolved.
 
 ## Exit: write SPEC.md
 

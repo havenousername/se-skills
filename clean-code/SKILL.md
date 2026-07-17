@@ -1,6 +1,13 @@
 ---
 name: clean-code
-description: Audit code for style, smells, and structural issues (DRY violations, poor decomposition, reinvented wheels) — style and structure only. For feature correctness against requirements or a spec, use feature-review; for whether a technology choice is right, use arch-validator.
+description: >
+  Audit code for style, smells, and structural issues (DRY violations, poor
+  decomposition, reinvented wheels) — style and structure only. Use when the
+  user says "audit my code", "check for code smells", "is this DRY", "clean up
+  this module", "find duplication", "review code quality", or wants a
+  style/structure pass without a correctness review — even if they don't say
+  "clean code". For feature correctness against requirements or a spec, use
+  feature-review; for whether a technology choice is right, use arch-validator.
 ---
 
 Review the codebase and flag issues in three categories:

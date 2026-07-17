@@ -69,7 +69,9 @@ code and summarize what changed and why.
    from where they will be used.
 4. Map the code back to `SPEC.md`, one line per spec item: item, then where
    and how it is implemented. Flag anything deliberately deferred so
-   feature-review can route it to `TODOS.md`.
+   feature-review can route it to `TODOS.md` — including untested critical
+   paths (this skill writes no tests, so name the paths that most need them;
+   otherwise that gap silently disappears).
 5. Ask for final sign-off before the user commits.
 
 ## Key Principles

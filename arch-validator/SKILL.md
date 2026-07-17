@@ -97,7 +97,7 @@ Structure your output as follows:
 | Migration cost | x_ | /5 | /5 | /5 |
 | **Total (weighted)** | | **sum** | **sum** | **sum** |
 
-Weights are x1/x2/x3, chosen in Phase 0 from the project's priorities. The Total row is the weighted sum (score × weight per dimension).
+The Total row is the weighted sum (score × weight per dimension), using the weights stated in Phase 2.
 
 ### Verdict
 
