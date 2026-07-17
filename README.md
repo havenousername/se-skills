@@ -17,7 +17,6 @@ directory is its own git repo, mounted into arbitrary projects.
 | Build from spec | code-implementer | SPEC.md, CLAUDE.md, codebase | code |
 | Chunk of code done | feature-review | SPEC.md, git diff, CLAUDE.md | TODOS.md |
 | Style/smell audit only | clean-code | codebase | findings (transcript) |
-| Qdrant DevRel content needs the CTO bar | andrey-review | the content/PR | terse critique |
 | Author or eval a skill | skill-creator | skill dirs | skills, eval reports |
 
 ## Pipeline
@@ -36,8 +35,6 @@ plan-ceo-review (stage 0, optional: large plans only)
       |          from grill-me)   via file pointer)                     |
       +---------------------------------------------------------------+
                     (next grill-me session starts from TODOS.md)
-
-   andrey-review: called from grill-me and feature-review for DevRel-facing work.
 ```
 
 ## Artifacts
