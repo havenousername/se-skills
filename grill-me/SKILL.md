@@ -24,8 +24,9 @@ until SPEC.md exists.
   feature-review sessions are candidate topics — raise the relevant ones.
   While there, prune: check off items this session will resolve, and propose
   deleting items that are done or obsolete (confirm with the user before
-  deleting). Nothing else in the pipeline cleans this file — if grill-me
-  doesn't prune it, it grows forever and the signal drowns.
+  deleting). If nobody prunes, it grows forever and the signal drowns — this
+  inline prune is the incremental pass; for a full, evidence-backed clean of
+  SPEC.md, TODOS.md, and CONTEXT.md together, read ../clear-gc/SKILL.md.
 - Read CONTEXT.md at the repo root if it exists. Use its canonical vocabulary
   from the first question onward.
 
@@ -63,6 +64,11 @@ until SPEC.md exists.
 - If a branch turns into a technology or stack choice, read
   ../arch-validator/SKILL.md and run its process, then fold the verdict back
   into the interview (its summary belongs in SPEC.md).
+- If the converging design introduces a new component, a custom algorithm,
+  or a bespoke subsystem, read ../sanity-check/SKILL.md and run its check
+  before writing SPEC.md — flattening complexity here is cheaper than after
+  code-implementer builds it. A KEEP verdict gets recorded in SPEC.md under
+  the decision it justifies.
 
 ## Exit: write SPEC.md
 

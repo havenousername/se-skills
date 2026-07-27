@@ -17,6 +17,8 @@ directory is its own git repo, mounted into arbitrary projects.
 | Build from spec | code-implementer | SPEC.md, CLAUDE.md, codebase | code |
 | Chunk of code done | feature-review | SPEC.md, git diff, CLAUDE.md | TODOS.md |
 | Style/smell audit only | clean-code | codebase | findings (transcript) |
+| "Is this over-engineered / is there a simpler way?" | sanity-check | SPEC.md, CLAUDE.md, codebase | verdict; KEEP note to SPEC.md, TEST FIRST experiment to TODOS.md |
+| SPEC/TODOS/CONTEXT bloated or stale | clear-gc | SPEC.md, TODOS.md, CONTEXT.md, codebase | evidence-backed deletions/compressions to those files |
 | Author or eval a skill | skill-creator | skill dirs | skills, eval reports |
 
 ## Pipeline
@@ -33,7 +35,10 @@ plan-ceo-review (stage 0, optional: large plans only)
       |         arch-validator   clean-code                         TODOS.md
       |         (tech decisions  (style audit,                          |
       |          from grill-me)   via file pointer)                     |
-      +---------------------------------------------------------------+
+      |         sanity-check                                            |
+      |         (solution fit, from grill-me & feature-review)          |
+      |         clear-gc (GC for SPEC/TODOS/CONTEXT, on demand)         |
+      +-----------------------------------------------------------------+
                     (next grill-me session starts from TODOS.md)
 ```
 
@@ -42,11 +47,17 @@ plan-ceo-review (stage 0, optional: large plans only)
 All at the TARGET project's repo root, not in this skills repo.
 
 - `SPEC.md` — problem, decisions plus rationale, deferred questions. Written
-  by grill-me; read by code-implementer and feature-review.
-- `TODOS.md` — deferred/watch items. Appended by feature-review and grill-me
-  (deferred questions); read first by grill-me.
+  by grill-me (arch-validator and sanity-check verdicts get appended under
+  the decisions they concern); read by code-implementer and feature-review.
+- `TODOS.md` — deferred/watch items. Appended by feature-review, grill-me
+  (deferred questions), and sanity-check (TEST FIRST experiments); read
+  first by grill-me.
 - `CONTEXT.md` — glossary ONLY. Maintained inline by grill-me.
 - `docs/adr/` — sparse ADRs: hard-to-reverse + surprising + a real trade-off.
+
+clear-gc is the garbage collector for the first three: evidence-backed
+deletions and meaning-preserving compressions behind a single approval gate.
+docs/adr/ is the archive and is never GC'd.
 
 ## Conventions
 

@@ -9,8 +9,9 @@ description: >
   pipeline/schema/service", "code review", "look at what I built", or any time
   the user has just written a meaningful chunk of code and seems to want
   feedback — even without an explicit ask. Distinct from arch-validator (is X
-  the right technology?) and clean-code (style/smells/structure): use this
-  when the focus is correctness against concrete requirements and
+  the right technology?), clean-code (style/smells/structure), and
+  sanity-check (is the whole solution over-complicated for the problem?): use
+  this when the focus is correctness against concrete requirements and
   implementation quality.
 ---
 
@@ -72,6 +73,11 @@ the code makes obviously relevant. Skip genuinely irrelevant ones, but say why:
 - **Architectural fit** — does this align with CLAUDE.md decisions? Where it
   diverges, is the divergence justified? Frame challenges to locked decisions
   as a trade-off with a specific trigger condition, not a blanket objection.
+- **Solution fit** — when the diff introduces a custom component or novel
+  machinery, read ../sanity-check/SKILL.md and apply its loss check: is this
+  the simplest, most standard solution that meets the requirements? A
+  whole-approach finding enters the improvement plan like any other,
+  severity set by rework cost.
 
 ### Report format
 
@@ -142,6 +148,10 @@ markdown checklist, noting the source:
 
 Do not leave these only in the transcript: TODOS.md is what the next grill-me
 design session reads first, so anything not written there is lost.
+
+If the review closed out what SPEC.md describes — the feature shipped —
+suggest a clear-gc pass (../clear-gc/SKILL.md): stale spec content misleads
+every later session. Suggest only; never run it unasked.
 
 ---
 

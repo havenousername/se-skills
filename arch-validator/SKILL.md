@@ -7,11 +7,12 @@ description: >
   two or more technologies, says "validate my architecture", asks if there's a better
   approach to a component, or needs confidence that their stack choice is industry-grade.
   Also trigger when the user is about to commit to a major technology decision and wants
-  a final sanity check — even if they don't explicitly ask for research. This is the
+  a final validation — even if they don't explicitly ask for research. This is the
   pipeline's tech-decision side skill — typically called from a grill-me session, and its
   verdict gets recorded in SPEC.md. Do NOT use this for reviewing an implementation
-  against a spec (that is feature-review) or for style/smell audits (that is clean-code);
-  this skill owns "is X the right technology" questions only.
+  against a spec (that is feature-review), for style/smell audits (that is clean-code),
+  or for "should this component exist at all / is the whole approach too complex"
+  (that is sanity-check); this skill owns "is X the right technology" questions only.
 ---
 
 # Architectural Validation & Research

@@ -7,7 +7,9 @@ description: >
   this module", "find duplication", "review code quality", or wants a
   style/structure pass without a correctness review — even if they don't say
   "clean code". For feature correctness against requirements or a spec, use
-  feature-review; for whether a technology choice is right, use arch-validator.
+  feature-review; for whether a technology choice is right, use arch-validator;
+  for whether the whole solution is more complex than the problem needs, use
+  sanity-check.
 ---
 
 Review the codebase and flag issues in three categories:

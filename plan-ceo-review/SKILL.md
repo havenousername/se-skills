@@ -8,7 +8,9 @@ description: >
   modes (scope expansion, hold scope, scope reduction) and reframing the plan
   through that lens. Its output feeds grill-me. For stress-testing the design
   details of an already-scoped plan, use grill-me instead; for style/smell
-  audits use clean-code; for "is X the right technology" use arch-validator.
+  audits use clean-code; for "is X the right technology" use arch-validator;
+  for "is this solution over-engineered for the problem" (requirements
+  unchanged) use sanity-check.
 ---
 
 # Plan CEO Review
